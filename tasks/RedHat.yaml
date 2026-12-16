@@ -26,9 +26,14 @@
   ansible.builtin.rpm_key:
     state: present
     key: https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-{{ ansible_distribution_major_version }}
+  when: ansible_distribution_major_version|int >= 8 and ansible_distribution_major_version|int < 10
+
+- name: Add EPEL GPG key (for RHEL 10+)
+  ansible.builtin.command: rpm --import https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-10
+  when: ansible_distribution_major_version|int >= 10
 
 - name: Add YUM repository for EPEL
-  ansible.builtin.yum:
+  ansible.builtin.dnf:
     name: https://dl.fedoraproject.org/pub/epel/epel-release-latest-{{ ansible_distribution_major_version }}.noarch.rpm
     state: present
 
@@ -36,9 +41,14 @@
   ansible.builtin.rpm_key:
     state: present
     key: "{{ htcondor_repo_url }}/keys/HTCondor-{{ htcondor_version }}-Key"
+  when: ansible_distribution_major_version|int >= 8 and ansible_distribution_major_version|int < 10
+
+- name: Add EPEL GPG key (for RHEL 10+)
+  ansible.builtin.command: rpm --import {{ htcondor_repo_url }}/keys/HTCondor-{{ htcondor_version }}-Key
+  when: ansible_distribution_major_version|int >= 10
 
 - name: Add YUM repository for HTCondor
-  ansible.builtin.yum:
+  ansible.builtin.dnf:
     name: "{{ htcondor_repo_url }}/{{ htcondor_version }}/htcondor-release-current.el{{ ansible_distribution_major_version }}.noarch.rpm"
     state: present
 
@@ -53,7 +63,7 @@
   when: ansible_distribution_major_version|int >= 9
 
 - name: Install condor via package manager
-  ansible.builtin.yum:
+  ansible.builtin.dnf:
     name:
       - condor
     state: present

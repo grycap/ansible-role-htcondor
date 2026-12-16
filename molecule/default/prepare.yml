@@ -1,0 +1,9 @@
+---
+- name: Prepare
+  hosts: all
+  become: true
+  tasks:
+    - name: Refresh package cache on Debian
+      ansible.builtin.apt:
+        update_cache: true
+      when: ansible_os_family == "Debian"
