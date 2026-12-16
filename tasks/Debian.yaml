@@ -15,17 +15,18 @@
     - console-setup
     - tzdata
 
-- name: Add HTCondor GPGP key
-  ansible.builtin.apt_key:
-    url: https://research.cs.wisc.edu/htcondor/repo/keys/HTCondor-{{ htcondor_version }}-Key
-    state: present
+- name: Download HTCondor GPG key
+  ansible.builtin.get_url:
+    url: "{{ htcondor_repo_url }}/keys/HTCondor-{{ htcondor_version }}-Key"
+    dest: /usr/share/keyrings/htcondor-{{ htcondor_version }}.asc
+    mode: '0644'
 
 - name: Add APT repository for HTCondor
   ansible.builtin.apt_repository:
-    repo: 'deb [arch=amd64] https://research.cs.wisc.edu/htcondor/repo/ubuntu/{{ htcondor_version }} {{ ansible_distribution_release }} main'
+    repo: 'deb [arch=amd64 signed-by=/usr/share/keyrings/htcondor-{{ htcondor_version }}.asc] {{ htcondor_repo_url }}/ubuntu/{{ htcondor_version }} {{ ansible_distribution_release }} main'
     state: present
     update_cache: yes
 
 - name: Install condor via package manager
   ansible.builtin.apt:
-    name: htcondor
+    name: condor
