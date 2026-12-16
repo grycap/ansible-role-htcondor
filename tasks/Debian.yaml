@@ -29,4 +29,4 @@
 
 - name: Install condor via package manager
   ansible.builtin.apt:
-    name: htcondor
+    name: condor
