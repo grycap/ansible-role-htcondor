@@ -1,0 +1,15 @@
+---
+- name: Converge
+  hosts: all
+  become: true
+  tasks:
+    - name: Apply role under test
+      ansible.builtin.include_role:
+        name: "{{ lookup('env', 'MOLECULE_PROJECT_DIRECTORY') }}"
+      vars:
+        htcondor_type_of_node: front
+        htcondor_role_manager: true
+        htcondor_role_submit: true
+        htcondor_role_execute: true
+        htcondor_server: htcondor
+        htcondor_ssh_user: ''

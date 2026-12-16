@@ -1,0 +1,5 @@
+roles:
+  - src: geerlingguy.ntp
+  - src: grycap.ssh
+collections:
+  - name: ansible.posix
