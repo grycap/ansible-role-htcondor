@@ -8,8 +8,8 @@
 #   10.0
 #   10.x
 #   23.0
-#   23.x
-htcondor_version: 23.x
+#   25.x
+htcondor_version: 25.x
 
 # Base URL of the HTCondor package repository and signing keys
 htcondor_repo_url: https://htcss-downloads.chtc.wisc.edu/repo
